@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deezer Music Player - Lecteur de Musique</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3669/3669987.png">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-music logo-icon"></i>
+                <h1 class="logo">Deezer<span class="logo-highlight">Music</span></h1>
+            </div>
+            <p class="tagline">Découvrez et écoutez des millions de morceaux</p>
+        </header>
+
+        <!-- Barre de recherche -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Rechercher un artiste, une chanson ou un album...">
+                    <button id="searchButton" class="search-btn">
+                        <i class="fas fa-search"></i> Rechercher
+                    </button>
+                </div>
+                <div class="search-examples">
+                    <span>Exemples: </span>
+                    <button class="example-btn" data-query="Daft Punk">Daft Punk</button>
+                    <button class="example-btn" data-query="Ed Sheeran">Ed Sheeran</button>
+                    <button class="example-btn" data-query="The Weeknd">The Weeknd</button>
+                    <button class="example-btn" data-query="Stromae">Stromae</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contrôles d'onglets -->
+        <div class="tabs">
+            <button class="tab active" data-tab="tracks">Morceaux</button>
+            <button class="tab" data-tab="albums">Albums</button>
+            <button class="tab" data-tab="artists">Artistes</button>
+            <button class="tab" data-tab="favorites">
+                <i class="fas fa-heart"></i> Favoris (<span id="favorites-count">0</span>)
+            </button>
+        </div>
+
+        <!-- Lecteur audio -->
+        <div class="audio-player" id="audioPlayer">
+            <div class="player-info">
+                <img id="playerAlbumCover" src="https://e-cdns-images.dzcdn.net/images/cover/placeholder/264x264-000000-80-0-0.jpg" alt="Album cover">
+                <div class="player-details">
+                    <h3 id="playerTitle">Aucune musique en lecture</h3>
+                    <p id="playerArtist">Sélectionnez un morceau</p>
+                </div>
+            </div>
+            <div class="player-controls">
+                <audio id="audioElement" controls>
+                    Votre navigateur ne supporte pas l'élément audio.
+                </audio>
+                <div class="volume-control">
+                    <i class="fas fa-volume-up volume-icon"></i>
+                    <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.7">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section des résultats -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2 id="resultsTitle">Résultats de recherche</h2>
+                <div class="results-count">
+                    <span id="resultsCount">0</span> résultats
+                </div>
+            </div>
+
+            <div class="results-container">
+                <!-- Les résultats seront injectés ici par JavaScript -->
+                <div class="no-results" id="noResults">
+                    <i class="fas fa-music no-results-icon"></i>
+                    <h3>Aucun résultat à afficher</h3>
+                    <p>Utilisez la barre de recherche pour trouver de la musique</p>
+                </div>
+
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Les cartes seront ajoutées dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Chargement -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Chargement des résultats...</p>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="footer">
+            <p>Application musicale utilisant l'API Deezer</p>
+            <p>Ce projet est à des fins éducatives uniquement</p>
+            <div class="footer-links">
+                <a href="https://www.deezer.com/" target="_blank" class="footer-link">
+                    <i class="fas fa-external-link-alt"></i> Deezer
+                </a>
+                <a href="https://developers.deezer.com/api" target="_blank" class="footer-link">
+                    <i class="fas fa-code"></i> API Deezer
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modale pour les détails -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenu de la modale -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
